@@ -1,28 +1,47 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="icon" type="image/svg+xml" href="./favicon.svg" /><meta name="description" content="Explore um disco 3D de cifra de César na atividade Números Primos e Criptografia, UNIFESP." /><title>Cifra de César | Números Primos e Criptografia</title></head>
-<body>
-  <header><a class="brand" href="./">Números Primos e Criptografia</a><span>Extensão · UNIFESP</span></header>
-  <main>
-    <div class="heading"><div><p class="eyebrow">Laboratório de criptografia</p><h1>Cifra de César</h1></div><p>Dois alfabetos. Uma chave.<br>Gire o disco e descubra as correspondências.</p></div>
-    <div class="workspace">
-      <section class="viewer" aria-label="Disco de cifra de César">
-        <div class="toolbar"><div role="group" aria-label="Modo de interação"><button id="mode-shift" aria-pressed="true">Girar disco</button><button id="mode-inspect" aria-pressed="false">Inspecionar 3D</button></div><button id="reset-view">Restaurar visão</button></div>
-        <div id="scene" tabindex="0" role="group" aria-label="Disco 3D. Use as setas esquerda e direita para alterar a chave e Home para zerar." aria-describedby="gesture-help"><div id="fallback" hidden><img id="reference-image" width="1600" height="1580" alt="Disco físico cinza, com alfabeto externo laranja, interno branco e seta amarela." /><p>A visualização 3D não está disponível. Explore a correspondência usando os controles abaixo.</p></div></div>
-        <div class="viewer-bottom"><p id="gesture-help">Arraste o disco interno para mudar a chave. Setas do teclado também giram o disco.</p><div class="zoom" role="group" aria-label="Zoom"><button id="zoom-out" aria-label="Afastar visão">−</button><button id="zoom-in" aria-label="Aproximar visão">+</button></div></div>
-        <p class="legend"><span><i class="orange"></i>Externo · original</span><span><i class="white"></i>Interno · cifrado</span></p>
-      </section>
-      <aside class="controls" aria-label="Controles da cifra">
-        <p class="eyebrow">Explore o deslocamento</p><h2>Ajuste a chave</h2>
-        <label for="shift">Deslocamento do alfabeto</label><select id="shift"></select>
-        <div class="steps"><button id="previous">Letra anterior</button><button id="next">Próxima letra</button></div><button id="reset-shift" class="quiet">Zerar deslocamento</button>
-        <div class="pair-panel"><label for="letter">Letra original</label><select id="letter"></select><div class="pair" aria-hidden="true"><span id="original">A</span><span class="equals">corresponde a</span><strong id="encoded">A</strong></div><p id="announcement" role="status" aria-live="polite" aria-atomic="true">Chave 0: A corresponde a A.</p></div>
-        <p class="explanation">Cada passo desloca uma letra. Depois de Z, voltamos a A. Na chave 3, A corresponde a D.</p>
-        <details><summary>Como funciona?</summary><p>O anel externo representa a mensagem original. O interno indica a letra cifrada alinhada a ela. Escolha uma letra para localizar o par no disco.</p><p>São 26 letras, de A a Z. A chave é o número de posições deslocadas; chave 0 mantém todas as letras iguais.</p><p>Restaurar a visão mantém a chave. Zerar o deslocamento mantém a câmera.</p></details>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="description" content="Disco 3D interativo de cifra de César — Números Primos e Criptografia, UNIFESP." />
+    <title>Números Primos e Criptografia: Cifra de César</title>
+  </head>
+  <body>
+    <header><h1>Números Primos e Criptografia<span>: Cifra de César</span></h1><span class="institution">UNIFESP</span></header>
+    <main aria-label="Atividade de cifra de César">
+      <div class="toolbar" role="group" aria-label="Controles da visão">
+        <button id="zoom-out" aria-label="Afastar visão">−</button>
+        <button id="zoom-in" aria-label="Aproximar visão">+</button>
+        <button id="reset-view">Restaurar visão</button>
+      </div>
+      <div id="scene" tabindex="0" role="group" aria-label="Disco 3D. Arraste para inspecionar, use o scroll ou as setas para girar o disco interno." aria-describedby="instructions-content">
+        <div id="fallback" hidden><img id="reference-image" width="1600" height="1580" alt="Disco físico cinza, com alfabeto externo laranja e interno branco." /><p>3D indisponível. Use o painel para alterar a chave.</p></div>
+      </div>
+      <aside class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Explore o deslocamento</h2>
+        <div class="key-controls">
+          <label for="shift">Chave</label><select id="shift"></select>
+          <div class="steps"><button id="previous" aria-label="Letra anterior">−1</button><button id="next" aria-label="Próxima letra">+1</button><button id="reset-shift">Zerar</button></div>
+        </div>
+        <div class="pair-panel">
+          <label for="letter">Letra original · anel externo</label><select id="letter"></select>
+          <div class="pair" aria-hidden="true"><span id="original">A</span><span class="equals">corresponde a</span><strong id="encoded">A</strong></div>
+          <p class="pair-caption">Cifrada · anel interno</p>
+          <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true">Chave 0: A corresponde a A.</p>
+        </div>
       </aside>
-    </div>
-    <details class="reference"><summary>Ver o objeto que inspirou o modelo</summary><img id="physical-reference" width="1600" height="1580" alt="Fotografia do disco físico usado como referência para a reconstrução 3D." /><p>Reconstrução geométrica aproximada do material da atividade.</p></details>
-  </main>
-  <footer><span>Recurso de apoio à atividade presencial</span><a href="https://github.com/embertoni/Cifra-de-Cesar">Código no GitHub</a></footer>
-  <script type="module" src="/src/main.ts"></script>
-</body></html>
+    </main>
+    <details class="instructions">
+      <summary>Como usar</summary>
+      <ul id="instructions-content">
+        <li>Arraste com o botão esquerdo ou um dedo para inspecionar.</li>
+        <li>Use o scroll sobre o cenário para girar o disco interno.</li>
+        <li>Use + e − no canto superior esquerdo para o zoom.</li>
+        <li>Escolha a chave e a letra no painel. No disco, as setas alteram a chave; Home zera.</li>
+        <li>Restaurar visão mantém a chave.</li>
+      </ul>
+    </details>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

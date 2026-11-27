@@ -8,4 +8,3 @@ export function encodeLetter(letter: string, shift: number): string {
 }
 // Both alphabets run clockwise from A at the top. Positive rotation aligns inner k with outer A.
 export function rotationForShift(shift: number): number { return normalizeShift(shift) * STEP; }
-export function shiftAfterDrag(startShift: number, radians: number): number { return normalizeShift(startShift + radians / STEP); }

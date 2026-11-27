@@ -10,12 +10,13 @@ Primeira versão 3D implementada com Vite, TypeScript e Three.js. O disco é rec
 
 ## Usar o disco
 
-- Em **Girar disco**, arraste a parte interna com mouse ou um dedo. O giro altera a chave em passos de uma letra. Com foco no disco, use as setas esquerda/direita ou `Home` para zerar.
-- Os botões **Letra anterior**, **Próxima letra** e **Zerar deslocamento**, além do seletor de chave, controlam o mesmo estado. Após 25, o próximo passo retorna a 0.
-- Em **Inspecionar 3D**, arraste para movimentar a câmera. Use a roda do mouse, dois dedos ou os botões de zoom para aproximar e afastar. A câmera tem limites e não altera a chave.
-- **Restaurar visão** reposiciona a câmera sem zerar a chave. **Zerar deslocamento** não altera a câmera.
+- Arraste com o botão esquerdo do mouse ou um dedo para inspecionar o objeto. Não há modos de interação.
+- Use o scroll sobre o cenário para girar o disco interno em passos de uma letra. O scroll não altera o zoom. Com foco no disco, use as setas esquerda/direita ou `Home` para zerar.
+- O painel **Explore o deslocamento** flutua à direita, fora da área do disco. No celular, fica na parte inferior. Os botões **−1**, **+1**, **Zerar** e o seletor controlam a mesma chave. Após 25, o próximo passo retorna a 0.
+- Os botões de zoom e **Restaurar visão** ficam no canto superior esquerdo. Restaurar reposiciona a câmera sem zerar a chave. Zerar não altera a câmera.
 - Escolha uma **Letra original** para destacar seu par no disco e ler a correspondência fora do canvas. Com chave 3, A corresponde a D, X a A e Z a C.
 - Sem WebGL, a fotografia substitui a cena e os controles de correspondência continuam funcionando. Não há rotação automática ou animação contínua.
+- A janela fixa **Como usar** reúne as instruções e pode ser expandida ou recolhida.
 
 A versão atual explora letras individuais. Entrada de mensagens e conferência de respostas ficam para uma etapa posterior, após definir seu papel na atividade presencial.
 

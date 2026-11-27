@@ -3,7 +3,12 @@ import referenceImage from '../cifra-de-cesar.jpeg?url';
 import { ALPHABET, encodeLetter, normalizeShift } from './cipher/caesar';
 import { createViewer } from './scene/viewer';
 function element<T extends HTMLElement>(id: string): T { const found = document.getElementById(id); if (!found) throw new Error(`Elemento ausente: ${id}`); return found as T; }
-for (const id of ['reference-image', 'physical-reference']) element<HTMLImageElement>(id).src = referenceImage;
+element<HTMLImageElement>('reference-image').src = referenceImage;
+// Reserve the panel's actual height on narrow screens, including wrapped labels.
+const panel = document.querySelector<HTMLElement>('.controls')!;
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--panel-clearance', `${panel.getBoundingClientRect().height + 24}px`);
+}).observe(panel);
 const shiftSelect = element<HTMLSelectElement>('shift'); const letterSelect = element<HTMLSelectElement>('letter');
 for (let i = 0; i < 26; i++) { shiftSelect.add(new Option(`${i} ${i === 1 ? 'posição' : 'posições'}`, String(i))); letterSelect.add(new Option(ALPHABET[i], ALPHABET[i])); }
 let shift = 0; let letter = 'A'; let viewer: ReturnType<typeof createViewer> | undefined;
@@ -17,12 +22,7 @@ element('previous').addEventListener('click', () => setShift(shift - 1)); elemen
 const host = element('scene'); host.addEventListener('keydown', (event) => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home') { event.preventDefault(); setShift(event.key === 'Home' ? 0 : shift + (event.key === 'ArrowRight' ? 1 : -1)); } });
 function fallback() {
   viewer = undefined; host.querySelector('canvas')?.remove(); element('fallback').hidden = false;
-  for (const id of ['mode-shift', 'mode-inspect', 'reset-view', 'zoom-in', 'zoom-out']) element<HTMLButtonElement>(id).disabled = true;
-  element('gesture-help').textContent = 'Use os controles de chave e letra para explorar a correspondência, mesmo sem o 3D.';
+  for (const id of ['reset-view', 'zoom-in', 'zoom-out']) element<HTMLButtonElement>(id).disabled = true;
 }
 try { viewer = createViewer(host, setShift, fallback); } catch (error) { console.warn('Visualização 3D indisponível.', error); fallback(); }
-for (const mode of ['shift', 'inspect'] as const) element(`mode-${mode}`).addEventListener('click', () => {
-  viewer?.setMode(mode); for (const other of ['shift', 'inspect']) element(`mode-${other}`).setAttribute('aria-pressed', String(other === mode));
-  element('gesture-help').textContent = mode === 'shift' ? 'Arraste o disco interno para mudar a chave. Setas do teclado também giram o disco.' : 'Arraste para inspecionar o objeto. Use a roda do mouse ou dois dedos para aproximar. A chave permanece igual.';
-});
 element('reset-view').addEventListener('click', () => viewer?.restore()); element('zoom-in').addEventListener('click', () => viewer?.zoom(.88)); element('zoom-out').addEventListener('click', () => viewer?.zoom(1.14)); update();

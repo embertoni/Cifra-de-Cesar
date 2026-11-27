@@ -1,6 +1,6 @@
 # Proposta de desenvolvimento
 
-Este documento preserva a proposta inicial. A primeira versão 3D descrita abaixo está implementada: modelo geométrico, câmera limitada, giro por mouse/toque em 26 posições, teclado, controles HTML, destaque de uma letra e fallback sem WebGL. A entrada de mensagens e a publicação do site continuam como etapas futuras. Veja o [registro de validação](VALIDACAO.md).
+Este documento registra a proposta com a interação revisada: modelo geométrico, câmera limitada por arraste, giro por scroll em 26 posições, teclado, controles HTML, destaque de uma letra e fallback sem WebGL. A entrada de mensagens e a publicação do site continuam como etapas futuras. Veja o [registro de validação](VALIDACAO.md).
 
 ## Objetivo
 
@@ -23,9 +23,9 @@ A fotografia mostra um objeto cinza com dois alfabetos concêntricos: letras ext
 
 1. Exibir o disco quase de frente, com leve inclinação para evidenciar a espessura e preservar a leitura. Usar cinza, laranja, branco e amarelo da referência.
 2. Permitir inspecionar o objeto e aproximar a câmera com limites que evitem perder o disco de vista. Incluir “Restaurar visão”.
-3. Manter o anel externo fixo. Arrastar o interno para ajustar a chave, encaixando em múltiplos de `360 / 26` graus.
-4. Evitar disputa entre os gestos: arrastar o disco interno altera a chave; inspecionar a câmera usa uma área ou modo separado. Suspender o controle de câmera durante o giro da peça.
-5. Oferecer botões “Letra anterior”, “Próxima letra” e “Zerar deslocamento”, além de seletor HTML da chave, acessíveis por teclado. Identificar cada alfabeto com texto, sem depender só da cor.
+3. Manter o anel externo fixo. O scroll sobre o cenário ajusta a chave, encaixando em múltiplos de `360 / 26` graus.
+4. Arrastar com o botão esquerdo ou um dedo inspeciona a câmera. O zoom usa os botões do canto superior esquerdo. Não há alternância de modos; o scroll não controla a câmera.
+5. Oferecer botões “−1”, “+1” e “Zerar”, além de seletor HTML da chave, acessíveis por teclado. Identificar cada alfabeto com texto, sem depender só da cor. Manter o painel flutuante à direita em desktop e na parte inferior em celular, reservando uma área livre para o disco. Reunir instruções numa janela fixa recolhível.
 6. Mostrar a chave e ao menos uma correspondência textual fora do canvas. Se WebGL não estiver disponível, exibir a referência e uma explicação legível.
 
 ## Convenção matemática proposta
@@ -47,7 +47,7 @@ Essa convenção é uma proposta pedagógica; a orientação aparente do giro de
 - Há um único objeto composto pelas partes do disco, com letras legíveis em desktop e celular.
 - Existem exatamente 26 posições; voltar ou avançar 26 vezes retorna ao estado inicial.
 - A chave 3 representa A → D, X → A e Z → C na cena e no texto.
-- Mouse, toque e controles HTML alteram o mesmo estado; o giro não movimenta a câmera involuntariamente.
+- O scroll e os controles HTML alteram o mesmo estado; o arraste por mouse ou toque movimenta apenas a câmera.
 - O usuário consegue restaurar a visão e zerar a chave independentemente.
 - O conteúdo continua compreensível sem renderização 3D.
 
