@@ -38,3 +38,11 @@ Também validada em 27/11/2026:
 O painel agora recebe a letra cifrada e mostra a original, calculada com o deslocamento inverso. No navegador, a chave 3 confirmou D → A, A → X e C → Z. Ao alterar a chave de 3 para 4 mantendo D selecionado, a original passou de A para Z. O destaque da cena usa a posição da original para alinhar o par correto.
 
 O trecho “Cifrada · anel interno” foi removido. A disposição foi conferida em desktop de 1440 pixels e telas estreitas de 390 e 320 pixels: painel à direita em desktop e na parte inferior em celular, sem cobrir a área do disco e sem rolagem horizontal.
+
+## Preparação do deploy Cloudflare
+
+Em 27/11/2026, o Wrangler 4.169.0 foi instalado com versão exata e lockfile atualizado. Foram adicionados `wrangler.jsonc` para servir `dist/`, `.wrangler/` ao `.gitignore` e validação por dry-run no GitHub Actions.
+
+Testes e build passaram. `npx wrangler deploy --dry-run --outdir .wrangler/dry-run` concluiu com sucesso, reconhecendo seis arquivos estáticos. Nenhum site foi publicado por esse comando.
+
+`npx wrangler whoami` confirmou ausência de autenticação local. A conexão do repositório no Workers Builds, configuração das variáveis e execução do primeiro deploy permanecem no painel da conta Cloudflare, conforme o README. Não foram criadas credenciais nem configurado um domínio.

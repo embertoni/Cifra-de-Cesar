@@ -6,7 +6,7 @@ A página disponibiliza um único objeto 3D interativo inspirado no disco físic
 
 ## Estado atual
 
-Primeira versão 3D implementada com Vite, TypeScript e Three.js. O disco é reconstruído por código, com espessura, eixo, letras e seta nas cores da fotografia. O alfabeto externo é fixo; o interno gira com encaixe em 26 posições. A aplicação roda inteiramente no navegador, sem contas ou banco de dados. Hospedagem ainda não configurada.
+Primeira versão 3D implementada com Vite, TypeScript e Three.js. O disco é reconstruído por código, com espessura, eixo, letras e seta nas cores da fotografia. O alfabeto externo é fixo; o interno gira com encaixe em 26 posições. A aplicação roda inteiramente no navegador, sem contas ou banco de dados. O repositório está preparado para Cloudflare Workers Static Assets; a conexão com a conta e o primeiro deploy devem ser confirmados no painel.
 
 ## Usar o disco
 
@@ -40,7 +40,48 @@ npm run build
 npm run preview
 ```
 
-O build gera `dist/`. A base relativa configurada permite futura hospedagem em subdiretórios, como no GitHub Pages. Hospedagem e domínio ainda não foram configurados.
+O build gera `dist/`. A base relativa configurada permite também servir em subdiretórios.
+
+## Deploy na Cloudflare
+
+`wrangler.jsonc` publica somente `dist/` como Static Assets do Worker `cifra-de-cesar`. O Wrangler tem versão exata no `package.json` e no lockfile. Não é necessário servidor Node em produção nem um script de Worker: o 3D é executado no navegador. Como não há rotas internas, não é configurado fallback de SPA.
+
+Validação local sem publicar:
+
+```sh
+npm ci
+npm test
+npm run build
+npx wrangler deploy --dry-run --outdir .wrangler/dry-run
+```
+
+### Configurar a integração com GitHub
+
+Na mesma conta Cloudflare usada pelo Guerra dos Primos, crie um novo Worker em **Workers & Pages**, escolhendo a integração com GitHub. Caso o repositório não apareça, autorize o acesso a `embertoni/Cifra-de-Cesar` na instalação GitHub da Cloudflare.
+
+| Campo | Valor |
+| --- | --- |
+| Repositório | `embertoni/Cifra-de-Cesar` |
+| Branch de produção | `main` |
+| Diretório raiz | Raiz do repositório |
+| Nome do Worker | `cifra-de-cesar` |
+| Build command | `npm ci && npm test && npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Variável de build | `NODE_VERSION=24` |
+| Variável de build | `SKIP_DEPENDENCY_INSTALL=true` |
+
+As variáveis evitam divergência de Node e instalação duplicada das dependências. Salve e execute o primeiro deploy. A integração deve passar a publicar os próximos pushes de `main`. Confira na URL `workers.dev` retornada pela Cloudflare se o disco carrega, o scroll gira o anel e os controles funcionam no celular. Um domínio próprio é opcional e pode ser adicionado depois.
+
+O GitHub Actions verifica testes, build e o dry-run de empacotamento, sem publicar. A publicação automática é responsabilidade do Workers Builds, após a conexão acima. O dry-run não exige token de produção; a autenticação do deploy pela integração é configurada no painel da Cloudflare. Não é necessário cadastrar um token da Cloudflare no GitHub Actions para esse fluxo.
+
+Alternativa de publicação manual pela CLI, com autenticação na conta correta:
+
+```sh
+npx wrangler login
+npx wrangler deploy
+```
+
+Referências: [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) e [Static Assets](https://developers.cloudflare.com/workers/static-assets/).
 
 ## Organização
 
@@ -50,11 +91,12 @@ O build gera `dist/`. A base relativa configurada permite futura hospedagem em s
 | `src/main.ts` | Estado da atividade e integração dos controles HTML com a cena |
 | `src/cipher/caesar.ts` | Alfabeto, deslocamento e convenção de rotação |
 | `src/scene/disc.ts` | Geometria e texturas dos discos |
-| `src/scene/viewer.ts` | Câmera, giro por arraste, zoom e recuperação sem WebGL |
+| `src/scene/viewer.ts` | Câmera por arraste, giro por scroll, zoom e recuperação sem WebGL |
 | `src/style.css` | Estilos responsivos |
 | `tests/cipher.test.mjs` | Convenção matemática, ciclos e alinhamento angular |
 | `cifra-de-cesar.jpeg` | Referência visual original, preservada |
 | `docs/PROPOSTA.md` | Arquitetura sugerida, interação e etapas futuras |
+| `wrangler.jsonc` | Configuração de publicação dos arquivos estáticos |
 
 ## Próxima etapa
 
