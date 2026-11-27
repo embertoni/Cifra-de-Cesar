@@ -32,9 +32,8 @@ select { width: 100%; appearance: none; background-image: url("data:image/svg+xm
 .pair-panel { border-top: 1px solid #3a4958; margin-top: 1rem; padding-top: 1rem; }
 .pair { display: flex; justify-content: space-between; align-items: center; gap: .4rem; }
 .pair > span:first-child, .pair strong { font-size: 2.8rem; font-weight: 600; }
-.pair > span:first-child { color: #ffb85b; }
-.equals, .pair-caption { color: #c7d2dd; font-size: .875rem; }
-.pair-caption { text-align: right; margin: -.25rem 0 0; }
+.pair strong { color: #ffb85b; }
+.equals { color: #c7d2dd; font-size: .875rem; }
 .instructions { position: fixed; bottom: 16px; left: 20px; z-index: 3; width: min(310px, calc(100vw - 40px)); border: 1px solid #536779; border-radius: .6rem; background: #18242ef5; box-shadow: 0 8px 30px #0003; font-size: .9rem; }
 .instructions summary { padding: .7rem 1rem; cursor: pointer; color: #f3d0a0; min-height: 44px; }
 .instructions ul { padding: 0 1rem 0 2rem; margin: 0 0 1rem; max-height: 45dvh; overflow-y: auto; }
@@ -56,9 +55,6 @@ select { width: 100%; appearance: none; background-image: url("data:image/svg+xm
   .pair-panel { border: 0; border-left: 1px solid #3a4958; margin: 0; padding: 0 0 0 1rem; }
   .pair > span:first-child, .pair strong { font-size: 2rem; }
   .equals { font-size: .875rem; }
-  .pair { flex-wrap: wrap; gap: 0 .4rem; }
-  .pair .equals { order: 2; width: 100%; text-align: center; }
-  .pair-caption { margin-top: .15rem; }
   .instructions { left: auto; right: 12px; bottom: calc(var(--panel-clearance, 284px) + 4px); width: min(280px, calc(100vw - 24px)); }
   .instructions:not([open]) { width: auto; }
 }

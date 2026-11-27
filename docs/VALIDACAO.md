@@ -32,3 +32,9 @@ Também validada em 27/11/2026:
 - O arraste com botão esquerdo muda a câmera e preserva a chave, sem seletor de modos.
 - Restaurar visão recupera a captura original do disco mantendo a chave. O botão de aproximação muda a imagem sem alterar a chave.
 - A janela “Como usar” expande e recolhe. Os controles de zoom permanecem no canto superior esquerdo.
+
+## Seleção da letra cifrada
+
+O painel agora recebe a letra cifrada e mostra a original, calculada com o deslocamento inverso. No navegador, a chave 3 confirmou D → A, A → X e C → Z. Ao alterar a chave de 3 para 4 mantendo D selecionado, a original passou de A para Z. O destaque da cena usa a posição da original para alinhar o par correto.
+
+O trecho “Cifrada · anel interno” foi removido. A disposição foi conferida em desktop de 1440 pixels e telas estreitas de 390 e 320 pixels: painel à direita em desktop e na parte inferior em celular, sem cobrir a área do disco e sem rolagem horizontal.

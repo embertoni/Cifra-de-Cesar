@@ -13,8 +13,13 @@ const shiftSelect = element<HTMLSelectElement>('shift'); const letterSelect = el
 for (let i = 0; i < 26; i++) { shiftSelect.add(new Option(`${i} ${i === 1 ? 'posição' : 'posições'}`, String(i))); letterSelect.add(new Option(ALPHABET[i], ALPHABET[i])); }
 let shift = 0; let letter = 'A'; let viewer: ReturnType<typeof createViewer> | undefined;
 function update() {
-  const encoded = encodeLetter(letter, shift); shiftSelect.value = String(shift); element('original').textContent = letter; element('encoded').textContent = encoded;
-  element('announcement').textContent = `Chave ${shift}: ${letter} corresponde a ${encoded}.`; viewer?.setShift(shift); viewer?.setLetter(ALPHABET.indexOf(letter));
+  const original = encodeLetter(letter, -shift);
+  shiftSelect.value = String(shift);
+  element('encoded').textContent = letter;
+  element('original').textContent = original;
+  element('announcement').textContent = `Chave ${shift}: letra cifrada ${letter} corresponde à original ${original}.`;
+  viewer?.setShift(shift);
+  viewer?.setLetter(ALPHABET.indexOf(original));
 }
 function setShift(value: number) { shift = normalizeShift(value); update(); }
 shiftSelect.addEventListener('change', () => setShift(Number(shiftSelect.value))); letterSelect.addEventListener('change', () => { letter = letterSelect.value; update(); });

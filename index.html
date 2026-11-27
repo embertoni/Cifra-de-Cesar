@@ -25,10 +25,9 @@
           <div class="steps"><button id="previous" aria-label="Letra anterior">−1</button><button id="next" aria-label="Próxima letra">+1</button><button id="reset-shift">Zerar</button></div>
         </div>
         <div class="pair-panel">
-          <label for="letter">Letra original · anel externo</label><select id="letter"></select>
-          <div class="pair" aria-hidden="true"><span id="original">A</span><span class="equals">corresponde a</span><strong id="encoded">A</strong></div>
-          <p class="pair-caption">Cifrada · anel interno</p>
-          <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true">Chave 0: A corresponde a A.</p>
+          <label for="letter">Letra cifrada</label><select id="letter"></select>
+          <div class="pair" aria-hidden="true"><span id="encoded">A</span><span class="equals">original</span><strong id="original">A</strong></div>
+          <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true">Chave 0: letra cifrada A corresponde à original A.</p>
         </div>
       </aside>
     </main>
@@ -38,7 +37,7 @@
         <li>Arraste com o botão esquerdo ou um dedo para inspecionar.</li>
         <li>Use o scroll sobre o cenário para girar o disco interno.</li>
         <li>Use + e − no canto superior esquerdo para o zoom.</li>
-        <li>Escolha a chave e a letra no painel. No disco, as setas alteram a chave; Home zera.</li>
+        <li>Escolha a chave e a letra cifrada para descobrir a original. No disco, as setas alteram a chave; Home zera.</li>
         <li>Restaurar visão mantém a chave.</li>
       </ul>
     </details>

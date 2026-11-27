@@ -14,7 +14,7 @@ Primeira versão 3D implementada com Vite, TypeScript e Three.js. O disco é rec
 - Use o scroll sobre o cenário para girar o disco interno em passos de uma letra. O scroll não altera o zoom. Com foco no disco, use as setas esquerda/direita ou `Home` para zerar.
 - O painel **Explore o deslocamento** flutua à direita, fora da área do disco. No celular, fica na parte inferior. Os botões **−1**, **+1**, **Zerar** e o seletor controlam a mesma chave. Após 25, o próximo passo retorna a 0.
 - Os botões de zoom e **Restaurar visão** ficam no canto superior esquerdo. Restaurar reposiciona a câmera sem zerar a chave. Zerar não altera a câmera.
-- Escolha uma **Letra original** para destacar seu par no disco e ler a correspondência fora do canvas. Com chave 3, A corresponde a D, X a A e Z a C.
+- Escolha uma **Letra cifrada** para destacar seu par no disco e descobrir a original. Com chave 3, D revela A, A revela X e C revela Z. Ao mudar a chave, a letra cifrada selecionada permanece e a original é recalculada.
 - Sem WebGL, a fotografia substitui a cena e os controles de correspondência continuam funcionando. Não há rotação automática ou animação contínua.
 - A janela fixa **Como usar** reúne as instruções e pode ser expandida ou recolhida.
 
