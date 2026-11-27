@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Base do recurso educativo de cifra de César do projeto Números Primos e Criptografia.",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
@@ -14,7 +15,11 @@
     "node": ">=24"
   },
   "devDependencies": {
+    "@types/three": "0.187.0",
     "typescript": "7.0.2",
     "vite": "8.4.0"
+  },
+  "dependencies": {
+    "three": "0.187.0"
   }
 }

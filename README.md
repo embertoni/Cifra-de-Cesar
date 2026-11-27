@@ -2,11 +2,22 @@
 
 Recurso educativo em desenvolvimento para acompanhar uma atividade de **cifra de César** do projeto de extensão **Números Primos e Criptografia**, na **UNIFESP**.
 
-A proposta é disponibilizar uma página com um único objeto 3D interativo inspirado no disco físico da imagem de referência.
+A página disponibiliza um único objeto 3D interativo inspirado no disco físico da imagem de referência.
 
 ## Estado atual
 
-Base inicial com Vite e TypeScript, página responsiva de apresentação e fotografia de referência. **Ainda não há modelo 3D, rotação ou cifragem implementados.** Não houve publicação do site; o repositório público é o ponto de partida do desenvolvimento.
+Primeira versão 3D implementada com Vite, TypeScript e Three.js. O disco é reconstruído por código, com espessura, eixo, letras e seta nas cores da fotografia. O alfabeto externo é fixo; o interno gira com encaixe em 26 posições. A aplicação roda inteiramente no navegador, sem contas ou banco de dados. Hospedagem ainda não configurada.
+
+## Usar o disco
+
+- Em **Girar disco**, arraste a parte interna com mouse ou um dedo. O giro altera a chave em passos de uma letra. Com foco no disco, use as setas esquerda/direita ou `Home` para zerar.
+- Os botões **Letra anterior**, **Próxima letra** e **Zerar deslocamento**, além do seletor de chave, controlam o mesmo estado. Após 25, o próximo passo retorna a 0.
+- Em **Inspecionar 3D**, arraste para movimentar a câmera. Use a roda do mouse, dois dedos ou os botões de zoom para aproximar e afastar. A câmera tem limites e não altera a chave.
+- **Restaurar visão** reposiciona a câmera sem zerar a chave. **Zerar deslocamento** não altera a câmera.
+- Escolha uma **Letra original** para destacar seu par no disco e ler a correspondência fora do canvas. Com chave 3, A corresponde a D, X a A e Z a C.
+- Sem WebGL, a fotografia substitui a cena e os controles de correspondência continuam funcionando. Não há rotação automática ou animação contínua.
+
+A versão atual explora letras individuais. Entrada de mensagens e conferência de respostas ficam para uma etapa posterior, após definir seu papel na atividade presencial.
 
 ![Disco físico de cifra de César](cifra-de-cesar.jpeg)
 
@@ -23,6 +34,7 @@ Abra o endereço informado pelo Vite, normalmente http://127.0.0.1:5173. Para en
 
 ```sh
 npm run typecheck
+npm test
 npm run build
 npm run preview
 ```
@@ -34,14 +46,18 @@ O build gera `dist/`. A base relativa configurada permite futura hospedagem em s
 | Caminho | Conteúdo |
 | --- | --- |
 | `index.html` | Estrutura e conteúdo da página inicial |
-| `src/main.ts` | Entrada da aplicação e referência da imagem |
+| `src/main.ts` | Estado da atividade e integração dos controles HTML com a cena |
+| `src/cipher/caesar.ts` | Alfabeto, deslocamento e convenção de rotação |
+| `src/scene/disc.ts` | Geometria e texturas dos discos |
+| `src/scene/viewer.ts` | Câmera, giro por arraste, zoom e recuperação sem WebGL |
 | `src/style.css` | Estilos responsivos |
+| `tests/cipher.test.mjs` | Convenção matemática, ciclos e alinhamento angular |
 | `cifra-de-cesar.jpeg` | Referência visual original, preservada |
 | `docs/PROPOSTA.md` | Arquitetura sugerida, interação e etapas futuras |
 
 ## Próxima etapa
 
-Construir dois discos concêntricos em Three.js: um alfabeto externo fixo e um interno móvel, com encaixe em 26 posições e controles equivalentes por mouse, toque e teclado. A recomendação e as convenções propostas estão em [docs/PROPOSTA.md](docs/PROPOSTA.md).
+Validar o recurso com os participantes e decidir se haverá entrada de mensagens e conferência de respostas. Veja a [proposta e seu estado de implementação](docs/PROPOSTA.md) e o [registro de validação](docs/VALIDACAO.md).
 
 Projeto relacionado: [Guerra dos Primos](https://github.com/embertoni/Guerra-dos-Primos).
 

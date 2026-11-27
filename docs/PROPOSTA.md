@@ -1,6 +1,6 @@
 # Proposta de desenvolvimento
 
-Este documento registra uma sugestão inicial para discussão. Os recursos abaixo ainda não estão implementados.
+Este documento preserva a proposta inicial. A primeira versão 3D descrita abaixo está implementada: modelo geométrico, câmera limitada, giro por mouse/toque em 26 posições, teclado, controles HTML, destaque de uma letra e fallback sem WebGL. A entrada de mensagens e a publicação do site continuam como etapas futuras. Veja o [registro de validação](VALIDACAO.md).
 
 ## Objetivo
 
@@ -10,13 +10,13 @@ Usar um único objeto 3D como apoio à atividade presencial: os participantes ob
 
 A fotografia mostra um objeto cinza com dois alfabetos concêntricos: letras externas laranja, internas brancas, um eixo central e uma seta amarela. A fotografia orienta aparência e proporções, mas não determina medidas exatas nem o mecanismo das peças. O modelo inicial será uma reconstrução geométrica aproximada, não uma digitalização fiel.
 
-## Arquitetura sugerida
+## Arquitetura adotada
 
 - Manter Vite e TypeScript, já presentes nesta base. TypeScript também é usado no projeto Guerra dos Primos.
-- Adicionar Three.js quando começar a cena 3D. Para uma página com um objeto e poucos controles, Three.js direto deve bastar. Reavaliar React se a interface crescer ou houver necessidade concreta de compartilhar componentes com o outro projeto.
+- Three.js direto implementa a cena e OrbitControls controla a inspeção. Reavaliar React se a interface crescer ou houver necessidade concreta de compartilhar componentes com o outro projeto.
 - Gerar os discos por código, com geometrias simples e grupos separados para partes fixa e móvel. Isso facilita mudar proporções, cores e alfabetos. Se surgir um arquivo CAD ou um GLB com as partes separadas, avaliar seu reaproveitamento.
 - Separar o estado matemático (`shift`, inteiro de 0 a 25) da cena. A rotação visual deve derivar desse valor, nunca ser a fonte da chave.
-- Futuramente organizar `src/cipher/` para regras, `src/scene/` para geometria e interação, e `src/ui/` para controles HTML. Criar esses módulos quando tiverem conteúdo real.
+- `src/cipher/` contém regras e `src/scene/` contém geometria e interação. Os controles HTML e seu estado estão integrados em `src/main.ts`; extrair `src/ui/` caso essa camada cresça.
 - Manter tudo no navegador. O escopo inicial dispensa servidor de aplicação, contas e banco de dados.
 
 ## Primeira versão 3D

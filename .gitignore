@@ -7,3 +7,4 @@ dist/
 !.env.example
 Thumbs.db
 .DS_Store
+.playwright-mcp/

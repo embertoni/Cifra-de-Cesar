@@ -1,32 +1,28 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Recurso educativo em desenvolvimento para a atividade de cifra de César do projeto Números Primos e Criptografia, na UNIFESP." />
-    <title>Cifra de César | Números Primos e Criptografia</title>
-  </head>
-  <body>
-    <header>
-      <p class="project">Números Primos e Criptografia <span>UNIFESP</span></p>
-    </header>
-    <main>
-      <section class="intro" aria-labelledby="title">
-        <p class="eyebrow">Uma letra, um deslocamento</p>
-        <h1 id="title">Cifra de César</h1>
-        <p class="lead">Um disco de letras para explorar como uma mensagem pode mudar quando deslocamos o alfabeto.</p>
-        <p class="status">Em desenvolvimento · base inicial</p>
-        <h2>Do objeto à tela</h2>
-        <p>A proposta é transformar o disco físico ao lado em um modelo 3D interativo para acompanhar a atividade presencial.</p>
-        <p>Nesta primeira versão, apresentamos apenas a referência. A visualização 3D e os controles de rotação serão desenvolvidos na próxima etapa.</p>
-        <a href="https://github.com/embertoni/Cifra-de-Cesar">Acompanhar o projeto no GitHub</a>
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="icon" type="image/svg+xml" href="./favicon.svg" /><meta name="description" content="Explore um disco 3D de cifra de César na atividade Números Primos e Criptografia, UNIFESP." /><title>Cifra de César | Números Primos e Criptografia</title></head>
+<body>
+  <header><a class="brand" href="./">Números Primos e Criptografia</a><span>Extensão · UNIFESP</span></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">Laboratório de criptografia</p><h1>Cifra de César</h1></div><p>Dois alfabetos. Uma chave.<br>Gire o disco e descubra as correspondências.</p></div>
+    <div class="workspace">
+      <section class="viewer" aria-label="Disco de cifra de César">
+        <div class="toolbar"><div role="group" aria-label="Modo de interação"><button id="mode-shift" aria-pressed="true">Girar disco</button><button id="mode-inspect" aria-pressed="false">Inspecionar 3D</button></div><button id="reset-view">Restaurar visão</button></div>
+        <div id="scene" tabindex="0" role="group" aria-label="Disco 3D. Use as setas esquerda e direita para alterar a chave e Home para zerar." aria-describedby="gesture-help"><div id="fallback" hidden><img id="reference-image" width="1600" height="1580" alt="Disco físico cinza, com alfabeto externo laranja, interno branco e seta amarela." /><p>A visualização 3D não está disponível. Explore a correspondência usando os controles abaixo.</p></div></div>
+        <div class="viewer-bottom"><p id="gesture-help">Arraste o disco interno para mudar a chave. Setas do teclado também giram o disco.</p><div class="zoom" role="group" aria-label="Zoom"><button id="zoom-out" aria-label="Afastar visão">−</button><button id="zoom-in" aria-label="Aproximar visão">+</button></div></div>
+        <p class="legend"><span><i class="orange"></i>Externo · original</span><span><i class="white"></i>Interno · cifrado</span></p>
       </section>
-      <figure>
-        <img id="reference-image" width="1600" height="1580" alt="Disco físico de cifra de César: dois alfabetos concêntricos em uma base cinza, com letras externas laranja, internas brancas e uma seta amarela." />
-        <figcaption>Referência do modelo físico para a futura experiência 3D.</figcaption>
-      </figure>
-    </main>
-    <footer>Recurso de apoio à atividade de extensão · Números Primos e Criptografia</footer>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
-</html>
+      <aside class="controls" aria-label="Controles da cifra">
+        <p class="eyebrow">Explore o deslocamento</p><h2>Ajuste a chave</h2>
+        <label for="shift">Deslocamento do alfabeto</label><select id="shift"></select>
+        <div class="steps"><button id="previous">Letra anterior</button><button id="next">Próxima letra</button></div><button id="reset-shift" class="quiet">Zerar deslocamento</button>
+        <div class="pair-panel"><label for="letter">Letra original</label><select id="letter"></select><div class="pair" aria-hidden="true"><span id="original">A</span><span class="equals">corresponde a</span><strong id="encoded">A</strong></div><p id="announcement" role="status" aria-live="polite" aria-atomic="true">Chave 0: A corresponde a A.</p></div>
+        <p class="explanation">Cada passo desloca uma letra. Depois de Z, voltamos a A. Na chave 3, A corresponde a D.</p>
+        <details><summary>Como funciona?</summary><p>O anel externo representa a mensagem original. O interno indica a letra cifrada alinhada a ela. Escolha uma letra para localizar o par no disco.</p><p>São 26 letras, de A a Z. A chave é o número de posições deslocadas; chave 0 mantém todas as letras iguais.</p><p>Restaurar a visão mantém a chave. Zerar o deslocamento mantém a câmera.</p></details>
+      </aside>
+    </div>
+    <details class="reference"><summary>Ver o objeto que inspirou o modelo</summary><img id="physical-reference" width="1600" height="1580" alt="Fotografia do disco físico usado como referência para a reconstrução 3D." /><p>Reconstrução geométrica aproximada do material da atividade.</p></details>
+  </main>
+  <footer><span>Recurso de apoio à atividade presencial</span><a href="https://github.com/embertoni/Cifra-de-Cesar">Código no GitHub</a></footer>
+  <script type="module" src="/src/main.ts"></script>
+</body></html>
